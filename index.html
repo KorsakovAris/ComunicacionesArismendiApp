@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunicaciones Arismendi App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+  <header>
+    <img src="img/logo.png" alt="Logo Arismendi" class="logo-header">
+    <h1>Comunicaciones Arismendi App</h1>
+    <h3>Sistema de Gestión Integral</h3>
+  </header>
+
+  <main> 
+    <section class="login">
+      <h2>Iniciar Sesión</h2>
+      <form>
+        <input type="text" placeholder="Usuario" required>
+        <input type="password" placeholder="Contraseña" required>
+
+        <label for="rol">Selecciona tu rol:</label>
+        <select id="rol" name="rol" required>
+          <option value="admin">Administrador</option>
+          <option value="tecnico">Técnico</option>
+          <option value="asistente">Asistente Administrativo</option>
+        </select>
+
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="version">Versión 1.0 - 2026</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

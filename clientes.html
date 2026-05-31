@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes - Arismendi App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Clientes</h1>
+    <div class="search-container">
+    <input type="text" placeholder="Buscar por nombre o documento" class="search-bar" id="searchInput"> 
+    <button id="searchBtn">Buscar</button>
+    </div>
+  </header>
+
+
+  <main class="clientes-list" id="clientesList">
+    <div class="cliente-card">
+      <h2>Edificio Mirador del Poblado</h2>
+      <p><strong>NIT:</strong> 900123456-1</p>
+      <p><strong>Dirección:</strong> Calle 10 # 30-120</p>
+      <p><strong>Teléfono:</strong> 6043214567</p>
+      <p><strong>Email:</strong> administracion@mirador.com</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Juan Pérez Restrepo</h2>
+      <p><strong>CC:</strong> 1017123456</p>
+      <p><strong>Dirección:</strong> Circular 4 # 70-10</p>
+      <p><strong>Teléfono:</strong> 3104567890</p>
+      <p><strong>Email:</strong> juan.perez@gmail.com</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Unidad Residencial Los Sauces</h2>
+      <p><strong>NIT:</strong> 890900123-5</p>
+      <p><strong>Dirección:</strong> Transversal 35 # 45-20</p>
+      <p><strong>Teléfono:</strong> 6045123412</p>
+      <p><strong>Email:</strong> sauces.admin@hotmail.com</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Martha Cecilia Ruiz</h2>
+      <p><strong>CC:</strong> 71234567</p>
+      <p><strong>Dirección:</strong> Carrera 80 # 45GG-12</p>
+      <p><strong>Teléfono:</strong> 3001234567</p>
+      <p><strong>Email:</strong> martharuiz@yahoo.es</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Centro Comercial Almacentro</h2>
+      <p><strong>NIT:</strong> 901555222-0</p>
+      <p><strong>Dirección:</strong> Calle 34 # 43A-50</p>
+      <p><strong>Teléfono:</strong> 6042321010</p>
+      <p><strong>Email:</strong> mantenimiento@almacentro.co</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Carlos Andrés Giraldo</h2>
+      <p><strong>CC:</strong> 1035987654</p>
+      <p><strong>Dirección:</strong> Calle 50 # 50-50</p>
+      <p><strong>Teléfono:</strong> 3157894512</p>
+      <p><strong>Email:</strong> carlosgi@gmail.com</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Conjunto Altavista Itagüí</h2>
+      <p><strong>NIT:</strong> 800111222-3</p>
+      <p><strong>Dirección:</strong> Calle 75 Sur # 40-100</p>
+      <p><strong>Teléfono:</strong> 6043721122</p>
+      <p><strong>Email:</strong> altavista.itagui@gmail.com</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Lucía Fernández</h2>
+      <p><strong>CC:</strong> 43567123</p>
+      <p><strong>Dirección:</strong> Carrera 45 # 10-25</p>
+      <p><strong>Teléfono:</strong> 3206541234</p>
+      <p><strong>Email:</strong> lucia.fer@outlook.com</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Edificio Inteligente EPM</h2>
+      <p><strong>NIT:</strong> 900888777-4</p>
+      <p><strong>Dirección:</strong> Carrera 58 # 42-125</p>
+      <p><strong>Teléfono:</strong> 6043808080</p>
+      <p><strong>Email:</strong> servicios@epm.com.co</p>
+    </div>
+
+    <div class="cliente-card">
+      <h2>Roberto Gómez</h2>
+      <p><strong>CC:</strong> 1015333444</p>
+      <p><strong>Dirección:</strong> Calle 12 Sur # 15-30</p>
+      <p><strong>Teléfono:</strong> 3112223344</p>
+      <p><strong>Email:</strong> roberto.gomez@gmail.com</p>
+    </div>
+
+    <p id="noResults" style="display:none; text-align:center; color:rgb(11, 11, 11); font-weight:bold;">
+    No se encontraron resultados
+  </p>
+  </main>
+
+<footer class="menu-bottom-nav">
+    <nav>
+      <a href="#" id="inicio-link">
+        <img src="img/house-regular.png" alt="Inicio" class="nav-icon">
+      <span>Inicio</span>
+      </a>
+      <a href="agenda.html">
+        <img src="img/calendar-regular.png" alt="Inicio" class="nav-icon">
+        <span>Agenda</span>
+      </a>
+      <a href="clientes.html">
+      <img src="img/people-group-solid.png" alt="Inicio" class="nav-icon">
+        <span>Clientes</span>
+      </a>
+      <a href="menu.html">
+      <img src="img/bars-solid.png" alt="Inicio" class="nav-icon">
+        <span>Menú</span>
+      </a>
+    </nav>
+  </footer>
+
+</body>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const inicioLink = document.getElementById("inicio-link");
+    const rolUsuario = localStorage.getItem("rolUsuario"); // recuperar rol guardado
+
+    inicioLink.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      if (rolUsuario === "admin") {
+        window.location.href = "dashboardAdmin.html";
+      } else if (rolUsuario === "tecnico") {
+        window.location.href = "dashboardTecnico.html";
+      } else if (rolUsuario === "asistente") {
+        window.location.href = "dashboardAsistente.html";
+      } else {
+        alert("No se ha definido un perfil de usuario.");
+      }
+    });
+  });
+</script>
+
+<script>
+   document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const clientes = document.querySelectorAll(".cliente-card");
+    const noResults = document.getElementById("noResults");
+
+    searchBtn.addEventListener("click", () => {
+      const filtro = searchInput.value.toLowerCase();
+      let coincidencias = 0;
+
+      clientes.forEach(cliente => {
+        const texto = cliente.textContent.toLowerCase();
+        if (texto.includes(filtro)) {
+          cliente.style.display = "block";
+          coincidencias++;
+        } else {
+          cliente.style.display = "none";
+        }
+      });
+
+      noResults.style.display = coincidencias === 0 ? "block" : "none";
+    });
+  });
+</script>
+
+</html>
